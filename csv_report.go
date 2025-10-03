@@ -21,7 +21,7 @@ func writeCsvReport(pages map[string]PageData, filename string) error {
 		"outgoing_link_urls",
 		"image_urls",
 	}
-	
+
 	writer.Write(headerRow)
 
 	for _, page := range pages {

@@ -78,7 +78,7 @@ type PageData struct {
 	Url            string
 	H1             string
 	FirstParagraph string
-	Links  []string
+	Links          []string
 	ImageUrls      []string
 }
 
@@ -97,7 +97,7 @@ func extractPageData(html, pageUrl string) PageData {
 	if err != nil {
 		log.Fatalf("unexpected err: %v", err)
 	}
-	
+
 	links, err := getUrlsFromHtml(html, baseUrl)
 	if err != nil {
 		log.Fatalf("unexpected err: %v", err)
@@ -109,10 +109,10 @@ func extractPageData(html, pageUrl string) PageData {
 	}
 
 	return PageData{
-		Url: pageUrl,
-		H1: h1,
+		Url:            pageUrl,
+		H1:             h1,
 		FirstParagraph: firstParagraph,
-		Links: links,
-		ImageUrls: imageUrls,
+		Links:          links,
+		ImageUrls:      imageUrls,
 	}
 }
